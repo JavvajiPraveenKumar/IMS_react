@@ -1,25 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+} from 'react-router-dom';
+import Sidebar from './components/Sidebar';
+import Dashboard from './pages/Dashboard';
+import Products from './pages/products/ProductsTable';
+import StockLogs from './pages/Stocks/StocksTable';
+import Login from './pages/Auth/Login';
 
-function App() {
+const App = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <Router>
+      <MainContent />
+    </Router>
+  );
+};
+
+const MainContent = () => {
+  const location = window.location.pathname;
+  const isLoginPage = location === '/';
+
+  return (
+    <div style={{ display: 'flex' }}>
+      {!isLoginPage && <Sidebar />}
+      <div style={{ flex: 1, padding: '20px' }}>
+        <Routes>
+          <Route path="/" element={<Login />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/stock-logs" element={<StockLogs />} />
+        </Routes>
+      </div>
     </div>
   );
-}
+};
 
 export default App;

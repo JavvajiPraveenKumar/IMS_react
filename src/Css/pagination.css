@@ -1,0 +1,28 @@
+.pagination-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 16px;
+  background-color: white;
+  border-top: 1px solid #ccc;
+  border-radius: 0 0 12px 12px;
+  gap: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.pagination-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rows-select {
+  min-width: 70px;
+  font-size: 14px;
+}
